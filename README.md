@@ -59,7 +59,9 @@ TS_AUTHKEY=tskey-auth-...
 TS_HOSTNAME=ghostpod
 ```
 
-Hit it at `https://ghostpod.<your-tailnet>.ts.net`.
+Hit it at the full tailnet hostname: `https://ghostpod.<your-tailnet>.ts.net`.
+
+Use the FQDN, not the short MagicDNS name. Tailscale's auto-issued cert covers `<TS_HOSTNAME>.<tailnet>.ts.net` only, so `https://ghostpod/` will trip a browser cert mismatch (`NET::ERR_CERT_COMMON_NAME_INVALID`) — the SNI the browser sends (`ghostpod`) doesn't match the cert's SAN.
 
 ### LAN mode
 
